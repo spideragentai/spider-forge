@@ -1,0 +1,61 @@
+<svg width="1200" height="260" viewBox="0 0 1200 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#090D1A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="260" rx="16" fill="#060913" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Card 1 -->
+  <g transform="translate(28, 28)">
+    <rect width="265" height="204" rx="14" fill="url(#cardBg)" stroke="#38BDF8" stroke-opacity="0.35"/>
+    <circle cx="32" cy="36" r="14" fill="#0EA5E9" fill-opacity="0.18"/>
+    <text x="32" y="41" text-anchor="middle" font-size="14">🛡️</text>
+    <text x="56" y="41" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">Result&lt;T, E&gt;</text>
+    <text x="20" y="78" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Zero-throw error handling</text>
+    <text x="20" y="98" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">with composable helpers.</text>
+    <rect x="20" y="132" width="225" height="50" rx="8" fill="#020617" stroke="#1E293B"/>
+    <text x="32" y="154" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="12">ok(value) | err(error)</text>
+    <text x="32" y="172" fill="#64748B" font-family="ui-monospace, monospace" font-size="11">mapResult · flatMapResult</text>
+  </g>
+
+  <!-- Card 2 -->
+  <g transform="translate(321, 28)">
+    <rect width="265" height="204" rx="14" fill="url(#cardBg)" stroke="#A78BFA" stroke-opacity="0.35"/>
+    <circle cx="32" cy="36" r="14" fill="#8B5CF6" fill-opacity="0.18"/>
+    <text x="32" y="41" text-anchor="middle" font-size="14">⚡</text>
+    <text x="56" y="41" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">Task Runner</text>
+    <text x="20" y="78" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Bounded worker pool with</text>
+    <text x="20" y="98" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">per-task timing metrics.</text>
+    <rect x="20" y="132" width="225" height="50" rx="8" fill="#020617" stroke="#1E293B"/>
+    <text x="32" y="154" fill="#C4B5FD" font-family="ui-monospace, monospace" font-size="12">runTasks(tasks, 4)</text>
+    <text x="32" y="172" fill="#64748B" font-family="ui-monospace, monospace" font-size="11">passed · failed · durationMs</text>
+  </g>
+
+  <!-- Card 3 -->
+  <g transform="translate(614, 28)">
+    <rect width="265" height="204" rx="14" fill="url(#cardBg)" stroke="#34D399" stroke-opacity="0.35"/>
+    <circle cx="32" cy="36" r="14" fill="#10B981" fill-opacity="0.18"/>
+    <text x="32" y="41" text-anchor="middle" font-size="14">🩺</text>
+    <text x="56" y="41" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">Repo Doctor</text>
+    <text x="20" y="78" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Instant runtime, config,</text>
+    <text x="20" y="98" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">and health diagnostics.</text>
+    <rect x="20" y="132" width="225" height="50" rx="8" fill="#020617" stroke="#1E293B"/>
+    <text x="32" y="154" fill="#6EE7B7" font-family="ui-monospace, monospace" font-size="12">spider-forge doctor</text>
+    <text x="32" y="172" fill="#64748B" font-family="ui-monospace, monospace" font-size="11">Node >= 20 · TS · Biome</text>
+  </g>
+
+  <!-- Card 4 -->
+  <g transform="translate(907, 28)">
+    <rect width="265" height="204" rx="14" fill="url(#cardBg)" stroke="#F472B6" stroke-opacity="0.35"/>
+    <circle cx="32" cy="36" r="14" fill="#EC4899" fill-opacity="0.18"/>
+    <text x="32" y="41" text-anchor="middle" font-size="14">🎨</text>
+    <text x="56" y="41" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700">Web &amp; CLI UI</text>
+    <text x="20" y="78" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">Interactive dashboard in</text>
+    <text x="20" y="98" fill="#94A3B8" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">docs/ + ANSI CLI boxes.</text>
+    <rect x="20" y="132" width="225" height="50" rx="8" fill="#020617" stroke="#1E293B"/>
+    <text x="32" y="154" fill="#FBCFE8" font-family="ui-monospace, monospace" font-size="12">docs/index.html</text>
+    <text x="32" y="172" fill="#64748B" font-family="ui-monospace, monospace" font-size="11">Glassmorphic Control UI</text>
+  </g>
+</svg>

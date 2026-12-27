@@ -5,10 +5,17 @@ import { runTasks } from './core/runner.js';
 
 const VERSION = '1.0.0';
 
-function printHelp(): void {
-  console.log(`
-spider-forge v${VERSION} — Ultra-modern TypeScript engineering toolkit
+function printBanner(subtitle: string): void {
+  const line = '─'.repeat(48);
+  const title = `  ⚡ spider-forge v${VERSION} · ${subtitle}`.padEnd(48, ' ');
+  console.log(`\x1b[35m╭${line}╮\x1b[0m`);
+  console.log(`\x1b[35m│\x1b[0m\x1b[1m${title}\x1b[0m\x1b[35m│\x1b[0m`);
+  console.log(`\x1b[35m╰${line}╯\x1b[0m`);
+}
 
+function printHelp(): void {
+  printBanner('CLI Toolkit');
+  console.log(`
 Usage:
   spider-forge <command>
 
@@ -21,6 +28,7 @@ Commands:
 }
 
 async function handleDoctor(logger: Logger): Promise<number> {
+  printBanner('Environment Doctor');
   const report = runDoctor();
   logger.info(`Runtime: Node ${report.nodeVersion} (${report.platform})`);
 

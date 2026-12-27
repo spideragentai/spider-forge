@@ -1,0 +1,70 @@
+<svg width="1200" height="360" viewBox="0 0 1200 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#070812"/>
+      <stop offset="50%" stop-color="#0D1024"/>
+      <stop offset="100%" stop-color="#070B16"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(260 120) rotate(25) scale(420 220)">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(940 240) rotate(-15) scale(420 220)">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="250" y1="110" x2="950" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="55%" stop-color="#C4B5FD"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="1200" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.6"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.6"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#94A3B8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="360" rx="20" fill="url(#bg)"/>
+  <rect width="1200" height="360" rx="20" fill="url(#grid)"/>
+  <rect width="1200" height="360" rx="20" fill="url(#glow1)"/>
+  <rect width="1200" height="360" rx="20" fill="url(#glow2)"/>
+  <rect x="1" y="1" width="1198" height="358" rx="19" stroke="url(#borderGrad)" stroke-width="1.5"/>
+
+  <!-- Emblem -->
+  <g transform="translate(556, 46)">
+    <rect x="0" y="0" width="88" height="88" rx="22" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5"/>
+    <path d="M48 18L26 48H44L40 70L62 40H44L48 18Z" fill="url(#titleGrad)"/>
+  </g>
+
+  <!-- Title -->
+  <text x="600" y="192" text-anchor="middle" fill="url(#titleGrad)" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.5">
+    spider-forge
+  </text>
+
+  <!-- Subtitle -->
+  <text x="600" y="234" text-anchor="middle" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="500">
+    Ultra-Modern TypeScript Engineering Toolkit · Strict Typing · Concurrent Pipelines · Zero-Bloat DX
+  </text>
+
+  <!-- Tech Stack Pills -->
+  <g transform="translate(274, 272)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="600">
+    <rect x="0" y="0" width="126" height="34" rx="17" fill="#1E293B" fill-opacity="0.85" stroke="#38BDF8" stroke-opacity="0.4"/>
+    <text x="63" y="21" text-anchor="middle" fill="#38BDF8">TypeScript 5.9</text>
+
+    <rect x="142" y="0" width="106" height="34" rx="17" fill="#1E293B" fill-opacity="0.85" stroke="#A78BFA" stroke-opacity="0.4"/>
+    <text x="195" y="21" text-anchor="middle" fill="#C4B5FD">Biome 1.9</text>
+
+    <rect x="264" y="0" width="106" height="34" rx="17" fill="#1E293B" fill-opacity="0.85" stroke="#34D399" stroke-opacity="0.4"/>
+    <text x="317" y="21" text-anchor="middle" fill="#6EE7B7">Vitest 2</text>
+
+    <rect x="386" y="0" width="110" height="34" rx="17" fill="#1E293B" fill-opacity="0.85" stroke="#FBBF24" stroke-opacity="0.4"/>
+    <text x="441" y="21" text-anchor="middle" fill="#FDE68A">tsup ESM</text>
+
+    <rect x="512" y="0" width="140" height="34" rx="17" fill="#1E293B" fill-opacity="0.85" stroke="#F472B6" stroke-opacity="0.4"/>
+    <text x="582" y="21" text-anchor="middle" fill="#FBCFE8">GitHub Actions</text>
+  </g>
+</svg>

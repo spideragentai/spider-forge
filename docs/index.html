@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>spider-forge — Ultra-Modern TypeScript Engineering Toolkit</title>
+  <style>
+    :root {
+      --bg: #050711;
+      --surface: rgba(15, 23, 42, 0.72);
+      --surface-solid: #0f172a;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --emerald: #34d399;
+      --pink: #f472b6;
+      --amber: #fbbf24;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(900px 450px at 15% 10%, rgba(124, 58, 237, 0.18), transparent 60%),
+        radial-gradient(800px 420px at 85% 20%, rgba(6, 182, 212, 0.16), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+    }
+
+    /* Top Bar */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 3rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.28), rgba(34, 211, 238, 0.28));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .pill {
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+    }
+
+    .pill.primary {
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      border: none;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: var(--cyan);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #ffffff 20%, #c4b5fd 60%, #22d3ee 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .cmd-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: #020617;
+      border: 1px solid var(--border);
+      padding: 0.6rem 0.75rem 0.6rem 1.1rem;
+      border-radius: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+    }
+
+    .copy-btn {
+      background: rgba(148, 163, 184, 0.14);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: background 0.15s;
+    }
+
+    .copy-btn:hover { background: rgba(56, 189, 248, 0.22); }
+
+    /* Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      gap: 0.5rem;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Terminal Simulator */
+    .terminal {
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      overflow: hidden;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.83rem;
+    }
+
+    .terminal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.6rem 0.9rem;
+      background: rgba(15, 23, 42, 0.9);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .dots { display: flex; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot.r { background: #ef4444; }
+    .dot.y { background: #f59e0b; }
+    .dot.g { background: #10b981; }
+
+    .terminal-actions {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      color: var(--cyan);
+      border-color: rgba(34, 211, 238, 0.5);
+      background: rgba(34, 211, 238, 0.1);
+    }
+
+    .terminal-body {
+      padding: 1rem;
+      min-height: 220px;
+      white-space: pre-wrap;
+      color: #cbd5e1;
+      overflow-x: auto;
+    }
+
+    .ok { color: var(--emerald); }
+    .info { color: var(--cyan); }
+    .dim { color: #64748b; }
+    .accent { color: var(--violet); }
+
+    /* Pipeline Visualizer */
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .run-btn {
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      border: none;
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .run-btn:hover { opacity: 0.9; }
+
+    .task-list { display: grid; gap: 0.75rem; }
+
+    .task-item {
+      background: rgba(2, 6, 23, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.7rem 0.9rem;
+    }
+
+    .task-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      margin-bottom: 0.4rem;
+      font-family: ui-monospace, monospace;
+    }
+
+    .bar-track {
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--violet), var(--cyan));
+      transition: width 0.25s ease;
+    }
+
+    /* Feature Grid */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .feature {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+    }
+
+    .feature h3 {
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .feature p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 3rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <span>spider-forge</span>
+      </div>
+      <nav class="nav-links">
+        <a class="pill" href="https://github.com/spideragentai/spider-forge" target="_blank" rel="noreferrer">GitHub Repo</a>
+        <a class="pill primary" href="https://github.com/spideragentai/spider-forge/actions" target="_blank" rel="noreferrer">CI Status</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="badge">⚡ TypeScript 5.9 · Biome · Vitest · tsup</div>
+      <h1>God-Mode TypeScript Engineering Toolkit</h1>
+      <p>
+        Strict type-safety, bounded concurrent task pipelines, zero-throw <code>Result&lt;T, E&gt;</code> primitives,
+        and an instant CLI diagnostic suite — engineered for speed and clarity.
+      </p>
+      <div class="cmd-bar">
+        <span id="cloneCmd">npx spider-forge doctor</span>
+        <button class="copy-btn" id="copyBtn" type="button">Copy</button>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🖥️ Interactive CLI Preview</div>
+          <span class="dim" style="font-size:0.8rem">v1.0.0</span>
+        </div>
+        <div class="terminal">
+          <div class="terminal-top">
+            <div class="dots">
+              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            </div>
+            <div class="terminal-actions">
+              <button class="tab-btn active" data-cmd="doctor" type="button">doctor</button>
+              <button class="tab-btn" data-cmd="bench" type="button">bench</button>
+              <button class="tab-btn" data-cmd="info" type="button">info</button>
+            </div>
+          </div>
+          <div class="terminal-body" id="termOut"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">⚡ Concurrent Pipeline Simulator</div>
+          <button class="run-btn" id="runPipelineBtn" type="button">Run Pipeline</button>
+        </div>
+        <div class="controls">
+          <label style="font-size:0.85rem; color:var(--muted);">
+            Concurrency: <strong id="concVal" style="color:var(--cyan)">2</strong> workers
+          </label>
+          <input id="concSlider" type="range" min="1" max="4" value="2" />
+        </div>
+        <div class="task-list" id="taskList"></div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feature">
+        <h3>🛡️ Result&lt;T, E&gt;</h3>
+        <p>Explicit, composable error handling with <code>ok</code>, <code>err</code>, <code>mapResult</code>, and <code>tryCatch</code>.</p>
+      </div>
+      <div class="feature">
+        <h3>⚡ Task Runner</h3>
+        <p>Worker-pool concurrency with per-task millisecond telemetry and aggregated summaries.</p>
+      </div>
+      <div class="feature">
+        <h3>🧹 Biome + Strict TS</h3>
+        <p>Zero-<code>any</code>, zero-<code>!</code> enforcement with sub-20ms formatting and import sorting.</p>
+      </div>
+      <div class="feature">
+        <h3>🚀 CI/CD Ready</h3>
+        <p>GitHub Actions workflow, Dependabot updates, Vitest coverage, and VS Code settings included.</p>
+      </div>
+    </section>
+
+    <footer>
+      Built with ⚡ by <strong>spideragentai</strong> · MIT License
+    </footer>
+  </div>
+
+  <script>
+    const OUTPUTS = {
+      doctor: `<span class="dim">$ pnpm cli doctor</span>
+<span class="accent">╭──────────────────────────────────────────────╮</span>
+<span class="accent">│</span>  ⚡ <strong>spider-forge</strong> v1.0.0 · Environment Doctor   <span class="accent">│</span>
+<span class="accent">╰──────────────────────────────────────────────╯</span>
+<span class="info">[spider-forge] INFO </span> Runtime: Node v22.23.5 (linux/x64)
+<span class="ok">[spider-forge] OK   </span> Node.js >= 20 -> v22.23.5
+<span class="ok">[spider-forge] OK   </span> package.json present
+<span class="ok">[spider-forge] OK   </span> tsconfig.json present
+<span class="ok">[spider-forge] OK   </span> biome.json present`,
+      bench: `<span class="dim">$ pnpm cli bench</span>
+<span class="info">[spider-forge] INFO </span> Running concurrent task pipeline benchmark...
+<span class="ok">[spider-forge] OK   </span> config-validation completed in 15.42ms
+<span class="ok">[spider-forge] OK   </span> ast-scan completed in 24.88ms
+<span class="ok">[spider-forge] OK   </span> cache-warm completed in 10.61ms
+<span class="info">[spider-forge] INFO </span> Done: 3 passed, 0 failed (26.1ms total)`,
+      info: `<span class="dim">$ pnpm cli info</span>
+<span class="info">[spider-forge] INFO </span> spider-forge v1.0.0
+<span class="info">[spider-forge] INFO </span> Stack: TypeScript 5.9 + Biome + Vitest + tsup
+<span class="info">[spider-forge] INFO </span> License: MIT · Author: spideragentai`
+    };
+
+    const termOut = document.getElementById('termOut');
+    termOut.innerHTML = OUTPUTS.doctor;
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        termOut.innerHTML = OUTPUTS[btn.dataset.cmd];
+      });
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const text = document.getElementById('cloneCmd').textContent;
+      await navigator.clipboard.writeText(text);
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
+    });
+
+    const TASKS = [
+      { name: 'typecheck (tsc --noEmit)', ms: 420 },
+      { name: 'lint & format (biome)', ms: 260 },
+      { name: 'unit tests (vitest)', ms: 540 },
+      { name: 'bundle ESM + dts (tsup)', ms: 380 }
+    ];
+
+    const taskList = document.getElementById('taskList');
+    const concSlider = document.getElementById('concSlider');
+    const concVal = document.getElementById('concVal');
+
+    concSlider.addEventListener('input', () => {
+      concVal.textContent = concSlider.value;
+    });
+
+    function renderTasks(state) {
+      taskList.innerHTML = TASKS.map((t, i) => {
+        const s = state[i] || { pct: 0, status: 'idle' };
+        return `
+          <div class="task-item">
+            <div class="task-meta">
+              <span>${t.name}</span>
+              <span style="color:${s.status === 'done' ? 'var(--emerald)' : 'var(--muted)'}">${s.status}</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${s.pct}%"></div></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    renderTasks([]);
+
+    document.getElementById('runPipelineBtn').addEventListener('click', async () => {
+      const concurrency = Number(concSlider.value);
+      const state = TASKS.map(() => ({ pct: 0, status: 'queued' }));
+      renderTasks(state);
+
+      let cursor = 0;
+      async function worker() {
+        while (cursor < TASKS.length) {
+          const idx = cursor++;
+          const task = TASKS[idx];
+          state[idx] = { pct: 45, status: 'running...' };
+          renderTasks(state);
+          await new Promise((r) => setTimeout(r, task.ms));
+          state[idx] = { pct: 100, status: `done (${task.ms}ms)` };
+          renderTasks(state);
+        }
+      }
+
+      await Promise.all(Array.from({ length: concurrency }, worker));
+    });
+  </script>
+</body>
+</html>
