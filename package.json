@@ -1,0 +1,41 @@
+{
+  "name": "spider-forge",
+  "version": "1.0.0",
+  "description": "⚡ Ultra-modern TypeScript engineering starter & CLI toolkit with strict typing, Vitest, Biome, GitHub Actions CI, and AI-ready dev workflow",
+  "packageManager": "pnpm@12.21.0",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "spider-forge": "./dist/cli.js"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "dev": "tsx watch src/cli.ts",
+    "build": "tsup src/index.ts src/cli.ts --format esm --dts --clean",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "check": "pnpm typecheck && pnpm lint && pnpm test",
+    "cli": "tsx src/cli.ts"
+  },
+  "keywords": ["typescript", "cli", "starter", "biome", "vitest", "architecture"],
+  "author": "spideragentai",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@types/node": "^22.10.0",
+    "@vitest/coverage-v8": "^2.1.8",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
